@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Create New Session{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">Schedule Make-Up Class</h2>
+        <p class="text-muted mb-0">
+          Fill in the session details. A secure LPU-prefixed attendance code
+          will be generated automatically.
+        </p>
+      </div>
+
+      <a class="btn btn-outline-dark"
+         href="{{ url_for('faculty_sessions') }}">
+        <i class="bi bi-arrow-left me-1"></i> Back
+      </a>
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="card">
+      <div class="card-body p-4">
+
+        <form method="post" class="row g-4">
+
+          {{ form.csrf_token }}
+
+          <!-- TITLE -->
+          <div class="col-12">
+            <label class="form-label fw-semibold">Session Title</label>
+            {{ form.title(class="form-control", placeholder="Enter session title") }}
+          </div>
+
+          <!-- SUBJECT -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Subject Name</label>
+            {{ form.subject(class="form-control", placeholder="e.g., Data Structures") }}
+          </div>
+
+          <!-- SECTION -->
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Section</label>
+            {{ form.section(class="form-control", placeholder="e.g., KOC32") }}
+          </div>
+
+          <!-- ROOM -->
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Room Number</label>
+            {{ form.room(class="form-control", placeholder="Optional") }}
+          </div>
+
+          <!-- START TIME -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Start Date & Time</label>
+            {{ form.start_time(class="form-control", type="datetime-local") }}
+          </div>
+
+          <!-- END TIME -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">End Date & Time</label>
+            {{ form.end_time(class="form-control", type="datetime-local") }}
+            {% if form.end_time.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.end_time.errors[0] }}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <div class="col-12 pt-2">
+            <button class="btn btn-dark btn-lg w-100" type="submit">
+              <i class="bi bi-calendar-plus me-2"></i>
+              Generate Session & Code
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+
+    <!-- INFO SECTION -->
+    <div class="card mt-4">
+      <div class="card-body p-3">
+        <small class="text-muted">
+          • The attendance code will automatically expire after the defined session duration. <br>
+          • Students can mark attendance only once per session. <br>
+          • Ensure correct date and time before submission.
+        </small>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

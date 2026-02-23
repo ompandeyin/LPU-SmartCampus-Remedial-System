@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Validate Attendance{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+
+    <div class="card">
+      <div class="card-body p-4 p-lg-5">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold mb-1">Attendance Validation</h2>
+            <p class="text-muted mb-0">
+              Enter the secure session code provided by your instructor.
+            </p>
+          </div>
+
+          <a class="btn btn-outline-dark"
+             href="{{ url_for('dashboard') }}">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back
+          </a>
+        </div>
+
+        <!-- FORM -->
+        <form method="post" class="vstack gap-4">
+
+          {{ form.csrf_token }}
+
+          <div>
+            <label class="form-label fw-semibold">Session Code</label>
+
+            {{ form.code(class="form-control form-control-lg text-uppercase tracking", 
+                         placeholder="Enter LPU Session Code") }}
+
+            <small class="text-muted">
+              Example format: <span class="badge bg-dark">LPU8X3K9Q</span>
+            </small>
+          </div>
+
+          <button class="btn btn-dark btn-lg w-100" type="submit">
+            <i class="bi bi-check-circle me-2"></i>
+            Validate & Mark Attendance
+          </button>
+
+        </form>
+
+        <!-- INFO SECTION -->
+        <div class="mt-4 small text-muted border-top pt-3">
+          • Codes are active only during the session time window. <br>
+          • Duplicate attendance submissions are automatically prevented. <br>
+          • Expired sessions cannot be validated.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

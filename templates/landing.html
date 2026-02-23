@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Welcome • LPU Smart Campus{% endblock %}
+
+{% block content %}
+<div class="row align-items-center g-5">
+
+  <!-- LEFT SIDE -->
+  <div class="col-lg-6">
+    <div class="p-4 p-lg-5 rounded-4 shadow-lg bg-white">
+
+      <h1 class="fw-bold mb-3">
+        Smart Make-Up Class Management System
+      </h1>
+
+      <p class="text-muted mb-4">
+        A secure and intelligent platform designed for Lovely Professional University.
+        Faculty can schedule make-up sessions, generate protected attendance codes,
+        and students can validate attendance within a controlled time window.
+      </p>
+
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        {% if current_user.is_authenticated %}
+          <a class="btn btn-dark btn-lg"
+             href="{{ url_for('dashboard') }}">
+            <i class="bi bi-speedometer2 me-2"></i>Open Dashboard
+          </a>
+        {% else %}
+          <a class="btn btn-dark btn-lg"
+             href="{{ url_for('login') }}">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </a>
+
+          <a class="btn btn-outline-dark btn-lg"
+             href="{{ url_for('signup') }}">
+            <i class="bi bi-person-plus me-2"></i>Register
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- FEATURE TAGS -->
+      <div class="d-flex flex-wrap gap-3">
+        <span class="badge bg-secondary p-2">
+          <i class="bi bi-shield-check me-1"></i> Secure Codes
+        </span>
+        <span class="badge bg-secondary p-2">
+          <i class="bi bi-clock-history me-1"></i> Time-Bound Validation
+        </span>
+        <span class="badge bg-secondary p-2">
+          <i class="bi bi-database-check me-1"></i> Separate Records
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- RIGHT SIDE -->
+  <div class="col-lg-6">
+
+    <!-- WORKFLOW CARD -->
+    <div class="card border-0 shadow-sm mb-4 rounded-4">
+      <div class="card-body p-4">
+        <h5 class="fw-semibold mb-3">
+          <i class="bi bi-diagram-3 me-2"></i>System Workflow
+        </h5>
+
+        <ol class="text-muted mb-0">
+          <li>Instructor creates a make-up class session.</li>
+          <li>System generates a unique LPU-prefixed code.</li>
+          <li>Students enter code to validate attendance.</li>
+          <li>Code automatically expires after fixed duration.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- FACULTY CARD -->
+    <div class="card border-0 shadow-sm mb-4 rounded-4">
+      <div class="card-body p-4">
+        <h5 class="fw-semibold mb-3">
+          <i class="bi bi-person-badge-fill me-2"></i>Instructor Features
+        </h5>
+        <ul class="text-muted mb-0">
+          <li>Create subject-wise sessions</li>
+          <li>Generate secure attendance tokens</li>
+          <li>Monitor student participation</li>
+          <li>Maintain digital attendance logs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STUDENT CARD -->
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h5 class="fw-semibold mb-3">
+          <i class="bi bi-mortarboard-fill me-2"></i>Student Features
+        </h5>
+        <ul class="text-muted mb-0">
+          <li>Quick attendance validation</li>
+          <li>Duplicate prevention logic</li>
+          <li>Personal attendance history</li>
+          <li>Secure authentication system</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ADDITIONAL SECTION -->
+<div class="row mt-5">
+  <div class="col-12">
+    <div class="p-4 rounded-4 bg-light border">
+      <h5 class="fw-semibold mb-3">
+        <i class="bi bi-lightbulb me-2"></i>Smart Enhancement Concept
+      </h5>
+      <p class="text-muted mb-0">
+        This system integrates time-restricted validation logic, ensuring attendance codes
+        cannot be misused after session expiry. Future enhancements may include AI-based
+        attendance verification, automated class scheduling recommendations,
+        and predictive classroom analytics.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

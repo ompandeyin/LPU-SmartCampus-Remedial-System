@@ -1,0 +1,132 @@
+/* ================================
+   LPU Smart Campus Theme
+   Modern Academic UI
+================================ */
+
+/* Root Variables */
+:root{
+  --primary-color: #1e293b;       /* Dark slate */
+  --secondary-color: #4f46e5;     /* Indigo */
+  --accent-color: #f59e0b;        /* Amber */
+  --bg-light: #f4f6fa;
+  --card-bg: #ffffff;
+  --border-light: #e5e7eb;
+  --shadow-soft: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Body Background */
+.bg-soft{
+  background-color: var(--bg-light);
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar{
+  background-color: var(--primary-color) !important;
+}
+
+.navbar-brand{
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.nav-link{
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover{
+  color: var(--accent-color) !important;
+}
+
+/* Buttons */
+.btn-dark{
+  background-color: var(--secondary-color);
+  border: none;
+}
+
+.btn-dark:hover{
+  background-color: #4338ca;
+}
+
+.btn-outline-dark{
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+.btn-outline-dark:hover{
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+
+.btn-warning{
+  background-color: var(--accent-color);
+  border: none;
+}
+
+/* Cards */
+.card{
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Hero Section */
+.hero-card{
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Badges */
+.badge{
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+/* Alerts */
+.alert{
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Footer */
+footer{
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Forms */
+.form-control{
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+}
+
+.form-control:focus{
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 0.15rem rgba(79,70,229,0.15);
+}
+
+/* Tables */
+.table{
+  background-color: #fff;
+}
+
+.table thead{
+  background-color: #f1f5f9;
+}
+
+/* Utility */
+.tracking{
+  letter-spacing: 0.1em;
+}
+
+/* Smooth transition globally */
+*{
+  transition: all 0.15s ease-in-out;
+}

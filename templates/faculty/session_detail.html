@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Session Overview{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Session Overview</h2>
+    <p class="text-muted mb-0">
+      Detailed attendance monitoring and session control panel.
+    </p>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-dark"
+       href="{{ url_for('faculty_sessions') }}">
+      <i class="bi bi-arrow-left me-1"></i>Back to Sessions
+    </a>
+
+    {% if not session.expired() %}
+      <a class="btn btn-danger"
+         href="{{ url_for('close_session', session_id=session.id) }}">
+        <i class="bi bi-lock me-1"></i>Close Session
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+
+<div class="row g-4">
+
+  <!-- LEFT COLUMN -->
+  <div class="col-lg-4">
+
+    <!-- SESSION INFORMATION -->
+    <div class="card rounded-4 mb-4">
+      <div class="card-body p-4">
+        <h5 class="fw-semibold mb-3">
+          <i class="bi bi-journal-text me-2"></i>Session Information
+        </h5>
+
+        <div class="mb-2">
+          <strong>Title:</strong>
+          <div class="text-muted">{{ session.title }}</div>
+        </div>
+
+        <div class="mb-2">
+          <strong>Subject:</strong>
+          <div class="text-muted">{{ session.subject }}</div>
+        </div>
+
+        <div class="mb-2">
+          <strong>Section:</strong>
+          <div class="text-muted">{{ session.section }}</div>
+        </div>
+
+        <div class="mb-2">
+          <strong>Room:</strong>
+          <div class="text-muted">{{ session.room or "Not Assigned" }}</div>
+        </div>
+
+        <div class="mb-2">
+          <strong>Schedule:</strong>
+          <div class="text-muted small">
+            {{ session.start_time.strftime("%d %b %Y, %I:%M %p") }}
+            –
+            {{ session.end_time.strftime("%I:%M %p") }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SESSION CODE -->
+    <div class="card rounded-4">
+      <div class="card-body p-4 text-center">
+
+        <h6 class="text-muted mb-2">Secure Attendance Code</h6>
+
+        <div class="display-6 fw-bold tracking mb-2">
+          {{ session.code }}
+        </div>
+
+        {% set st = session.status_badge() %}
+        <span class="badge 
+          {% if st == 'Live' %}
+            bg-success
+          {% elif st == 'Upcoming' %}
+            bg-primary
+          {% else %}
+            bg-danger
+          {% endif %}
+        ">
+          {{ st }}
+        </span>
+
+        <div class="small text-muted mt-3">
+          Students must enter this code within the active time window.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT COLUMN -->
+  <div class="col-lg-8">
+
+    <div class="card rounded-4">
+      <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-semibold mb-0">
+            <i class="bi bi-people me-2"></i>Attendance Records
+          </h5>
+
+          <span class="badge bg-dark">
+            {{ records|length }} Students Marked
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Marked At</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              {% for r in records %}
+              <tr>
+                <td class="fw-semibold">
+                  {{ r.student.username }}
+                </td>
+
+                <td class="text-muted">
+                  {{ r.student.email or "—" }}
+                </td>
+
+                <td class="text-muted">
+                  {{ r.marked_at.strftime("%d %b %Y, %I:%M:%S %p") }}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="3" class="text-center text-muted py-4">
+                  No attendance has been recorded yet.
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
